@@ -9,6 +9,7 @@ export type BoatFormProps = {
   onSubmit?: (boat: Partial<Boat>) => Promise<void>;
   _message?: string;
   resetAfterSubmit?: boolean;
+  onSubmitLabel?: string;
 };
 
 const BoatForm = ({
@@ -16,6 +17,7 @@ const BoatForm = ({
   onSubmit,
   _message,
   resetAfterSubmit = true,
+  onSubmitLabel,
 }: BoatFormProps) => {
   console.log('boat form');
   const [loading, setLoading] = useState<boolean>(false);
@@ -95,7 +97,7 @@ const BoatForm = ({
             {loading && (
               <span className="spinner-border spinner-border-sm"></span>
             )}
-            <span>Save</span>
+            <span>{onSubmitLabel}</span>
           </button>
         </div>
         {message && (

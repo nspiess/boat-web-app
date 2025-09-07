@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import boatService, { Boat } from '../../services/boat.service';
 import { getCurrentUser } from '../../services/auth.service';
-import BoatTeaser from './boat.teaser';
 import BoatForm from './boat.form';
 
 const BoatOverview = () => {
@@ -45,31 +44,35 @@ const BoatOverview = () => {
   return (
     <div className="container">
       <header className="jumbotron">
-        <h3>Boat Manager</h3>
         {boats.length ? (
-          <div>
-            <h5>Boats I know about</h5>
+          <div className={'card-container'}>
+            <h5>Known Boats</h5>
             {boats.map((boat) => (
-              <div
-                className="card clickable"
-                key={boat.id}
-                onClick={() => navigate(`/boat/${boat.id}`)}
-              >
-                <BoatTeaser boat={boat}></BoatTeaser>
-                <div className="flex flex-row">
-                  <button onClick={() => deleteSelectedBoat(boat.id)}>
-                    Delete
-                  </button>
+              <div>
+                <div key={boat.id} className={'row g-4'}>
+                  <div
+                    className="card clickable col-md-10"
+                    onClick={() => navigate(`/boat/${boat.id}`)}
+                  >
+                    {boat.name}
+                  </div>
+                  <div
+                    className={'btn btn-close col-md-2'}
+                    onClick={() => deleteSelectedBoat(boat.id)}
+                  ></div>
                 </div>
               </div>
             ))}
           </div>
         ) : (
           <div>
-            <h5>I know of no boats</h5>
+            <h5>No boats registered</h5>
           </div>
         )}
-        <BoatForm onSubmit={saveNewBoat}></BoatForm>
+        <h5>Add a boat</h5>
+        <div className={'card-container card'}>
+          <BoatForm onSubmit={saveNewBoat} onSubmitLabel={'Add'}></BoatForm>
+        </div>
       </header>
     </div>
   );

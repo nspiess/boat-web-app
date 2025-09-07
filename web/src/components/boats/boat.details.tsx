@@ -5,11 +5,11 @@ import BoatForm from './boat.form';
 import { useParams } from 'react-router-dom';
 
 const BoatDetails = () => {
-  console.log('boat details');
   const params = useParams();
   const id = parseInt(params.id as string);
   const [reload, setReload] = useState(0);
   const [boat, setBoat] = useState<Boat | undefined>();
+  const [message, setMessage] = useState<string>('');
 
   useMemo(() => boatService.getBoat(id), [reload])
     .then(setBoat)
@@ -18,18 +18,35 @@ const BoatDetails = () => {
   const updateBoat = async (boat: Partial<Boat>) => {
     boatService
       .updateBoat(id, boat)
-      .then(() => setReload(reload + 1))
-      .catch((err) => console.log(err));
+      .then(() => {
+        setMessage('Update successful');
+        setReload(reload + 1);
+      })
+      .catch((err) => setMessage('Update failed'));
   };
 
   return (
-    <div>
-      <div>Boat {id}</div>
+    <div className={'card-container card'}>
+      <div>
+        <b>Boat #{id}</b>
+      </div>
       <BoatForm
         boat={boat}
         onSubmit={updateBoat}
         resetAfterSubmit={false}
+        onSubmitLabel={'Update'}
       ></BoatForm>
+      {message && (
+        <div className="form-group">
+          <div className="alert alert-success" role="alert">
+            {message}
+            <span
+              className={'btn btn-close'}
+              onClick={() => setMessage('')}
+            ></span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
