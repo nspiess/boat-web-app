@@ -10,29 +10,38 @@ export type Boat = {
   description: string;
 };
 
-export const getBoats = async (): Promise<Boat[]> => {
-  return [1, 2, 3, 4, 5].map((id) => ({
-    id,
-    name: `Boat${id}`,
-    description: '',
-  }));
-  return axios
-    .get<Boat[]>(BOAT_API, { headers: authHeader() })
-    .then((res) => res.data);
+const getBoats = async (): Promise<Boat[]> => {
+  const res = await axios.get<Boat[]>(BOAT_API, { headers: authHeader() });
+  return res.data;
 };
 
-export const updateBoat = (boat: Boat): Promise<Boat> => {
-  return axios
-    .put(BOAT_API + boat.id, boat, { headers: authHeader() })
-    .then((res) => res.data);
+const getBoat = async (id: number): Promise<Boat> => {
+  const res = await axios.get<Boat>(BOAT_API + id, { headers: authHeader() });
+  return res.data;
 };
 
-export const addBoat = (boat: Boat): Promise<Boat> => {
-  return axios
-    .post(BOAT_API, boat, { headers: authHeader() })
-    .then((res) => res.data);
+const updateBoat = async (id: number, boat: Partial<Boat>): Promise<Boat> => {
+  const res = await axios.put(BOAT_API + id, boat, {
+    headers: authHeader(),
+  });
+  return res.data;
 };
 
-export const deleteBook = async (id: number): Promise<void> => {
+const addBoat = async (boat: Partial<Boat>): Promise<Boat> => {
+  const res = await axios.post(BOAT_API, boat, { headers: authHeader() });
+  return res.data;
+};
+
+const deleteBoat = async (id: number): Promise<void> => {
   await axios.delete(BOAT_API + id, { headers: authHeader() });
 };
+
+const service = {
+  getBoats,
+  getBoat,
+  updateBoat,
+  addBoat,
+  deleteBoat,
+};
+
+export default service;

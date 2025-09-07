@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Logger,
   NotFoundException,
   Param,
   Post,
@@ -14,6 +15,7 @@ import type { Boat, BoatWithoutId } from './types';
 // TODO add swagger
 @Controller('boat')
 export class BoatController {
+  private readonly logger: Logger = new Logger(this.constructor.name);
   constructor(private boatService: BoatService) {}
 
   @Get()
@@ -22,8 +24,9 @@ export class BoatController {
   }
 
   @Get(':id')
-  get(@Param('id') id: number) {
-    const boat = this.boatService.get(id);
+  get(@Param('id') id: string) {
+    this.logger.log(`get with id ${id}`);
+    const boat = this.boatService.get(parseInt(id));
     if (!boat) {
       throw new NotFoundException('Unknown id');
     }
@@ -37,9 +40,9 @@ export class BoatController {
   }
 
   @Put(':id')
-  update(@Param('id') id: number, @Body() boat: Omit<Boat, 'id'>) {
+  update(@Param('id') id: string, @Body() boat: Omit<Boat, 'id'>) {
     // TODO add validation
-    return this.boatService.update({ ...boat, id });
+    return this.boatService.update({ ...boat, id: parseInt(id) });
   }
 
   @Delete(':id')

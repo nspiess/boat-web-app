@@ -29,7 +29,7 @@ export class BoatService {
     return id;
   }
 
-  update(boat: Boat) {
+  update(boat: Boat): Boat | undefined {
     if (this.boats.find((b) => b.id === boat.id)) {
       this.boats = this.boats.map((b) => {
         if (b.id === boat.id) {
@@ -38,6 +38,7 @@ export class BoatService {
           return b;
         }
       });
+      return this.boats.find((b) => b.id === boat.id);
     } else {
       throw new NotFoundException('No boat for id ' + boat.id + 'found');
     }

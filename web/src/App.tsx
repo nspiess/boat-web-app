@@ -4,8 +4,9 @@ import { Link, Route, Routes } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { getCurrentUser, logout } from './services/auth.service';
 import AuthProvider from './auth/authProvider';
-import BoatOverview from './components/boats/boat.overview.component';
 import Login from './components/auth/login.component';
+import BoatOverview from './components/boats/boat.overview';
+import BoatDetails from './components/boats/boat.details';
 
 const App = () => {
   const [currentUser, setCurrentUser] = useState(getCurrentUser());
@@ -46,6 +47,7 @@ const App = () => {
           <Routes>
             <Route path="/" element={<BoatOverview />} />
             <Route path="/boats" element={<BoatOverview />} />
+            <Route path="/boat/:id" element={<BoatDetails />} />
             <Route
               path="/login"
               element={<Login onLoginCallback={setCurrentUser} />}
