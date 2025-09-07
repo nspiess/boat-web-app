@@ -12,7 +12,6 @@ import {
 import { BoatService } from './boat.service';
 import type { Boat, BoatWithoutId } from './types';
 
-// TODO add swagger
 @Controller('boat')
 export class BoatController {
   private readonly logger: Logger = new Logger(this.constructor.name);
@@ -35,13 +34,11 @@ export class BoatController {
 
   @Post()
   add(@Body() boat: BoatWithoutId) {
-    // TODO add validation
     return this.boatService.add(boat);
   }
 
   @Put(':id')
   update(@Param('id') id: string, @Body() boat: Omit<Boat, 'id'>) {
-    // TODO add validation
     return this.boatService.update({ ...boat, id: parseInt(id) });
   }
 

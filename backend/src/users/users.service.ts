@@ -8,16 +8,17 @@ export type User = {
 
 @Injectable()
 export class UsersService {
+  // TODO add proper auth server
   private readonly users: User[] = [
     {
       userId: 1,
       username: 'john',
-      password: 'changeme',
+      password: 'doe',
     },
     {
       userId: 2,
-      username: 'maria',
-      password: 'guess',
+      username: 'jane',
+      password: 'doe',
     },
   ];
 
